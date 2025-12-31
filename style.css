@@ -55,3 +55,25 @@ input, select {
  border:1px solid #ccc;
  font-size:16px;
 }
+
+/* Centered Layout Enhancements */
+.center { text-align:center; }
+
+.receipt-box {
+ max-width:600px;
+ margin:60px auto;
+ text-align:center;
+}
+
+.container h2 { text-align:center; }
+
+#cartItems p {
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+#cartItems p button {
+ background:#E74C3C;
+ padding:6px 12px;
+ font-size:14px;
+}

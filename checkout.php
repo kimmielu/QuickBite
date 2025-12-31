@@ -1,6 +1,4 @@
-<?php
-include "db.php";
-?>
+<?php include "db.php"; ?>
 <!DOCTYPE html>
 <html>
 <head>
@@ -18,7 +16,7 @@ include "db.php";
  </div>
 </nav>
 
-<div class="container">
+<div class="container center">
 <h2>Checkout</h2>
 
 <form method="POST">
@@ -26,13 +24,14 @@ include "db.php";
  <input name="phone" placeholder="Phone Number" required><br><br>
  <input name="location" placeholder="Delivery Location" required><br><br>
 
- <select name="payment" required>
-  <option value="Pay on Delivery">Pay on Delivery</option>
-  <option value="MPESA (Simulated)">MPESA (Simulated)</option>
+ <select required>
+  <option>Pay on Delivery</option>
+  <option>MPESA (Simulated)</option>
  </select><br><br>
 
  <input type="hidden" name="items" id="items">
  <input type="hidden" name="total" id="total">
+
  <button name="submit">Place Order</button>
 </form>
 </div>
@@ -40,18 +39,30 @@ include "db.php";
 <script>
 let cart = JSON.parse(localStorage.getItem("cart")) || [];
 document.getElementById("items").value = JSON.stringify(cart);
-let total = cart.reduce((sum,i)=>sum + (i.price*i.qty),0);
-document.getElementById("total").value = total;
+document.getElementById("total").value =
+ cart.reduce((sum,i)=>sum + (i.price*i.qty),0);
 </script>
 
 <?php
 if(isset($_POST['submit'])){
- $stmt = $conn->prepare("INSERT INTO orders(name,phone,location,items,total) VALUES(?,?,?,?,?)");
- $stmt->bind_param("ssssi", $_POST['name'], $_POST['phone'], $_POST['location'], $_POST['items'], $_POST['total']);
+ $stmt = $conn->prepare(
+  "INSERT INTO orders(name,phone,location,items,total) VALUES(?,?,?,?,?)"
+ );
+ $stmt->bind_param(
+  "ssssi",
+  $_POST['name'],
+  $_POST['phone'],
+  $_POST['location'],
+  $_POST['items'],
+  $_POST['total']
+ );
  $stmt->execute();
-
  $id = $stmt->insert_id;
- echo "<script>localStorage.clear(); location='receipt.php?id=$id';</script>";
+
+ echo "<script>
+  localStorage.clear();
+  location='receipt.php?id=$id';
+ </script>";
 }
 ?>
 </body>
