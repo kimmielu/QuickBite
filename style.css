@@ -1,42 +1,57 @@
 body {
  margin:0;
  font-family: 'Poppins', Arial, sans-serif;
- background:#fff6ed;
+ background:#F4FBF9;
+ color:#0F172A;
+ font-size:17px;
 }
 
 nav {
- background:#5a3e36;
+ background:#0F172A;
  color:white;
- padding:15px 40px;
+ padding:18px 50px;
  display:flex;
  justify-content:space-between;
  align-items:center;
+ font-size:18px;
 }
 
-nav a {color:white; text-decoration:none; margin-left:15px;}
+nav a {color:white; text-decoration:none; margin-left:18px;}
 
-.container {padding:40px;}
+.container {padding:50px;}
+
+h2 {font-size:28px;}
 
 .menu-grid {
  display:grid;
- grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
- gap:20px;
+ grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+ gap:25px;
 }
 
 .card {
  background:white;
- padding:20px;
- border-radius:20px;
- box-shadow:0 10px 20px rgba(0,0,0,0.1);
+ padding:25px;
+ border-radius:25px;
+ box-shadow:0 12px 25px rgba(0,0,0,0.12);
  text-align:center;
 }
 
 button {
- background:#5a3e36;
+ background:#1F7A63;
  color:white;
  border:none;
- padding:10px 20px;
- border-radius:20px;
+ padding:12px 26px;
+ border-radius:30px;
+ font-size:16px;
  cursor:pointer;
 }
 button:hover {opacity:0.85;}
+
+input, select {
+ padding:12px;
+ width:100%;
+ max-width:350px;
+ border-radius:12px;
+ border:1px solid #ccc;
+ font-size:16px;
+}
