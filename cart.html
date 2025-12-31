@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Your Cart</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+ <b>QuickBite</b>
+ <div>
+  <a href="index.html">Home</a>
+  <a href="menu.html">Menu</a>
+  <a href="cart.html">Cart</a>
+ </div>
+</nav>
+
+<div class="container">
+<h2>Your Cart</h2>
+<div id="cartItems"></div>
+<a href="checkout.html">
+ <button>Proceed to Checkout</button>
+</a>
+</div>
+
+<script src="script.js"></script>
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let div = document.getElementById("cartItems");
+let total = 0;
+
+cart.forEach((item, index)=>{
+ let subtotal = item.price * item.qty;
+ total += subtotal;
+
+ div.innerHTML += `
+  <p>
+   ${item.name} x ${item.qty} — Ksh ${subtotal}
+   <button onclick="removeItem(${index})">Remove</button>
+  </p>`;
+});
+
+div.innerHTML += `<h3>Total: Ksh ${total}</h3>`;
+
+function removeItem(i){
+ cart.splice(i,1);
+ localStorage.setItem("cart", JSON.stringify(cart));
+ location.reload();
+}
+</script>
+</body>
+</html>

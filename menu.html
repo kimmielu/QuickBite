@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>QuickBite Menu</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+ <b>QuickBite</b>
+ <div>
+  <a href="index.html">Home</a>
+  <a href="menu.html">Menu</a>
+  <a href="cart.html">Cart</a>
+ </div>
+</nav>
+
+<div class="container">
+<h2>Menu</h2>
+
+<div class="menu-grid">
+
+<div class="card">
+ <h3>Chicken Burger</h3>
+ <p>Ksh 350</p>
+ <button onclick="addToCart('Chicken Burger',350)">Add</button>
+</div>
+
+<div class="card">
+ <h3>Beef Burger</h3>
+ <p>Ksh 400</p>
+ <button onclick="addToCart('Beef Burger',400)">Add</button>
+</div>
+
+<div class="card">
+ <h3>Fries</h3>
+ <p>Ksh 200</p>
+ <button onclick="addToCart('Fries',200)">Add</button>
+</div>
+
+<div class="card">
+ <h3>Pizza Slice</h3>
+ <p>Ksh 250</p>
+ <button onclick="addToCart('Pizza Slice',250)">Add</button>
+</div>
+
+</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
